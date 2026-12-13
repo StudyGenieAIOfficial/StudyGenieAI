@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyGenie AI | Smart Learning Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <div>
+                <h2>StudyGenie</h2>
+                <span>AI Learning Assistant</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-view="chat">
+                <span>💬</span> AI Chat
+            </button>
+
+            <button class="nav-link" data-view="quiz">
+                <span>📝</span> Quiz Generator
+            </button>
+
+            <button class="nav-link" data-view="notes">
+                <span>📚</span> Notes Generator
+            </button>
+
+            <button class="nav-link" data-view="progress">
+                <span>📊</span> My Progress
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-icon">✨</div>
+            <div>
+                <strong>Study smarter</strong>
+                <p>Learn something new every day.</p>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+        <!-- =================================
+             AI CHAT VIEW
+        ================================== -->
+
+        <section class="view active" id="chat-view">
+
+            <div class="page-header">
+                <div>
+                    <h1>AI Study Assistant</h1>
+                    <p>Ask anything. Learn everything.</p>
+                </div>
+
+                <span class="status-badge">
+                    <span class="status-dot"></span>
+                    AI Assistant
+                </span>
+            </div>
+
+
+            <div class="chat-container">
+
+                <div class="chat-welcome" id="chat-welcome">
+                    <div class="welcome-icon">🤖</div>
+                    <h2>Welcome to StudyGenie AI!</h2>
+                    <p>
+                        Your personal AI learning assistant.
+                        Ask questions about any academic subject.
+                    </p>
+
+                    <div class="quick-prompts">
+
+                        <button class="quick-prompt"
+                            data-prompt="Explain object oriented programming in simple words.">
+                            Explain OOP
+                        </button>
+
+                        <button class="quick-prompt"
+                            data-prompt="Explain two dimensional vectors with examples.">
+                            Mathematics
+                        </button>
+
+                        <button class="quick-prompt"
+                            data-prompt="Explain digital logic gates with examples.">
+                            Digital Logic
+                        </button>
+
+                        <button class="quick-prompt"
+                            data-prompt="Give me tips for effective exam preparation.">
+                            Exam Preparation
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="chat-messages" id="chat-messages"></div>
+
+
+                <form id="chat-form" class="chat-form">
+
+                    <button type="button"
+                        id="mic-button"
+                        class="mic-button"
+                        title="Voice input">
+                        🎤
+                    </button>
+
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Ask your study question..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit"
+                        id="send-button"
+                        class="send-button">
+                        Send ➤
+                    </button>
+
+                </form>
+
+                <p class="input-hint">
+                    StudyGenie AI can make mistakes. Verify important information.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             QUIZ GENERATOR VIEW
+        ================================== -->
+
+        <section class="view" id="quiz-view">
+
+            <div class="page-header">
+                <div>
+                    <h1>Quiz Generator</h1>
+                    <p>Generate AI-powered quizzes for any subject.</p>
+                </div>
+                <span class="header-icon">📝</span>
+            </div>
+
+
+            <!-- QUIZ SETUP -->
+
+            <div class="quiz-setup" id="quiz-setup">
+
+                <div class="section-heading">
+                    <h2>Create Your Quiz</h2>
+                    <p>Choose your subject and customise your quiz.</p>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="quiz-subject">Select Subject</label>
+
+                    <select id="quiz-subject" required>
+
+                        <option value="C++ / OOP">C++ / OOP</option>
+                        <option value="Digital Logic Design">Digital Logic Design</option>
+                        <option value="Discrete Mathematics">Discrete Mathematics</option>
+                        <option value="Calculus / Mathematics">Calculus / Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="English">English</option>
+                        <option value="Pakistan Studies">Pakistan Studies</option>
+                        <option value="Islamic Studies">Islamic Studies</option>
+                        <option value="General Knowledge">General Knowledge</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group"
+                    id="custom-subject-wrapper"
+                    style="display:none;">
+
+                    <label for="quiz-custom-subject">
+                        Enter Your Subject
+                    </label>
+
+                    <input
+                        type="text"
+                        id="quiz-custom-subject"
+                        placeholder="Enter any subject..."
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="quiz-topic">
+                        Topic / Chapter
+                    </label>
+
+                    <input
+                        type="text"
+                        id="quiz-topic"
+                        placeholder="Enter topic or chapter (optional)"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="quiz-count">
+                        Number of Questions
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quiz-count"
+                        min="1"
+                        step="1"
+                        value="10"
+                        placeholder="Enter any number"
+                        required
+                    >
+
+                    <small>
+                        Choose the number of questions according to your needs.
+                    </small>
+
+                </div>
+
+
+                <button type="button"
+                    id="start-quiz"
+                    class="primary-button">
+                    Generate My Quiz →
+                </button>
+
+            </div>
+
+
+
+            <!-- QUIZ AREA -->
+
+            <div class="quiz-area" id="quiz-area" style="display:none;">
+
+                <div class="quiz-top-info">
+
+                    <div>
+                        <span>Question</span>
+                        <strong id="question-count">1 / 10</strong>
+                    </div>
+
+                    <div>
+                        <span>Score</span>
+                        <strong id="quiz-score">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-track">
+                    <div id="progress-fill"></div>
+                </div>
+
+
+                <div class="question-card">
+
+                    <h2 id="question-text"></h2>
+
+                    <div id="options-container"
+                        class="options-container">
+                    </div>
+
+                    <div id="explanation-box"
+                        class="explanation-box"
+                        style="display:none;">
+
+                        <h3>Explanation</h3>
+                        <p id="explanation-text"></p>
+
+                    </div>
+
+                    <button type="button"
+                        id="next-question"
+                        class="primary-button"
+                        style="display:none;">
+
+                        Next Question →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUIZ RESULT -->
+
+            <div class="quiz-result"
+                id="quiz-result"
+                style="display:none;">
+
+                <div class="result-icon">🏆</div>
+
+                <h2>Quiz Completed!</h2>
+
+                <p>Your quiz performance</p>
+
+                <div class="final-score" id="final-score">
+                    0%
+                </div>
+
+                <div id="quiz-review" class="quiz-review"></div>
+
+                <button type="button"
+                    id="restart-quiz"
+                    class="primary-button">
+
+                    Create Another Quiz
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             NOTES GENERATOR VIEW
+        ================================== -->
+
+        <section class="view" id="notes-view">
+
+            <div class="page-header">
+                <div>
+                    <h1>Notes Generator</h1>
+                    <p>Generate organised study notes using AI.</p>
+                </div>
+
+                <span class="header-icon">📚</span>
+            </div>
+
+
+            <div class="notes-card" id="notes-setup">
+
+                <div class="section-heading">
+                    <h2>Create Your Study Notes</h2>
+                    <p>
+                        Enter your subject and topic.
+                        StudyGenie will prepare your notes.
+                    </p>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="notes-subject">
+                        Subject
+                    </label>
+
+                    <input
+                        type="text"
+                        id="notes-subject"
+                        placeholder="e.g. Computer Science, Physics, English"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="notes-topic">
+                        Topic / Chapter
+                    </label>
+
+                    <input
+                        type="text"
+                        id="notes-topic"
+                        placeholder="e.g. Object Oriented Programming"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="notes-detail">
+                        Notes Length
+                    </label>
+
+                    <select id="notes-detail">
+
+                        <option value="Short">Short Notes</option>
+                        <option value="Medium" selected>Medium Notes</option>
+                        <option value="Detailed">Detailed Notes</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="button"
+                    id="generate-notes"
+                    class="primary-button">
+
+                    ✨ Generate Notes
+
+                </button>
+
+            </div>
+
+
+
+            <!-- NOTES OUTPUT -->
+
+            <div class="notes-output"
+                id="notes-output"
+                style="display:none;">
+
+                <div class="notes-output-header">
+
+                    <div>
+                        <h2>Generated Study Notes</h2>
+                        <p>Your AI-generated learning material.</p>
+                    </div>
+
+                    <div class="notes-actions">
+
+                        <button type="button"
+                            id="copy-notes"
+                            class="secondary-button">
+                            📋 Copy
+                        </button>
+
+                        <button type="button"
+                            id="download-notes"
+                            class="secondary-button">
+                            ⬇ Download
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div id="notes-content"
+                    class="notes-content">
+                </div>
+
+
+                <button type="button"
+                    id="new-notes"
+                    class="primary-button">
+
+                    Generate New Notes
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             PROGRESS VIEW
+        ================================== -->
+
+        <section class="view" id="progress-view">
+
+            <div class="page-header">
+                <div>
+                    <h1>My Learning Progress</h1>
+                    <p>Track your quiz performance and improvement.</p>
+                </div>
+
+                <span class="header-icon">📊</span>
+            </div>
+
+
+            <div class="progress-cards">
+
+                <div class="progress-card">
+
+                    <div class="stat-icon">📝</div>
+
+                    <h3>Total Quizzes</h3>
+
+                    <strong id="total-quizzes">0</strong>
+
+                </div>
+
+
+                <div class="progress-card">
+
+                    <div class="stat-icon">🏆</div>
+
+                    <h3>Best Score</h3>
+
+                    <strong id="best-score">0%</strong>
+
+                </div>
+
+
+                <div class="progress-card">
+
+                    <div class="stat-icon">📈</div>
+
+                    <h3>Average Score</h3>
+
+                    <strong id="average-score">0%</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="history-section">
+
+                <div class="section-heading">
+                    <h2>Quiz History</h2>
+                    <p>Your previous quiz attempts.</p>
+                </div>
+
+                <div id="quiz-history">
+
+                    <div class="empty-history">
+                        <span>📋</span>
+                        <p>No quizzes completed yet.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
